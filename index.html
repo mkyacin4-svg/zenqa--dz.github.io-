@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENQA | زنقة — ستريت وير جزائري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16140F;
+    --ink-soft:#211D16;
+    --sand:#EFE6D8;
+    --sand-dim:#C9BFAF;
+    --clay:#C1502E;
+    --teal:#1E8A7F;
+    --mustard:#E3A23C;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--sand);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--clay); color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  .num{font-family:'Space Grotesk', sans-serif;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .section-label{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--mustard);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .section-label::before{
+    content:"";
+    width:24px; height:2px; background:var(--mustard);
+  }
+  h1,h2,h3{font-family:'Lalezar', sans-serif; font-weight:400; line-height:1.15;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    background:rgba(22,20,15,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(239,230,216,0.08);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Lalezar', sans-serif;
+    font-size:26px;
+    letter-spacing:1px;
+    color:var(--sand);
+  }
+  .logo span{color:var(--clay);}
+  .nav-links{display:flex; gap:32px; font-size:15px; font-weight:500;}
+  .nav-links a{position:relative; padding:4px 0; transition:color .2s;}
+  .nav-links a::after{
+    content:""; position:absolute; bottom:0; right:0; width:0; height:2px;
+    background:var(--clay); transition:width .25s;
+  }
+  .nav-links a:hover{color:var(--mustard);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--teal); color:var(--ink); font-weight:700; font-size:14px;
+    padding:10px 18px; border-radius:var(--radius);
+  }
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:26px; height:2px; background:var(--sand);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:120px 0 160px;
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(193,80,46,0.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(30,138,127,0.16), transparent 50%),
+      var(--ink);
+    clip-path:polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
+  .hero-inner{
+    max-width:1180px; margin:0 auto; padding:0 24px;
+    display:grid; grid-template-columns:1.3fr 0.7fr; gap:40px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(64px, 12vw, 132px);
+    color:var(--sand);
+    text-shadow:6px 6px 0 var(--clay);
+  }
+  .hero-tag{
+    font-size:20px; color:var(--sand-dim); margin-top:18px; max-width:480px;
+    font-weight:500;
+  }
+  .hero-buttons{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; font-weight:700; font-size:15px;
+    border-radius:var(--radius); border:2px solid transparent; cursor:pointer;
+    transition:transform .15s ease, background .2s;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--clay); color:var(--sand);}
+  .btn-primary:hover{background:#a5421f;}
+  .btn-ghost{border-color:var(--sand-dim); color:var(--sand);}
+  .btn-ghost:hover{border-color:var(--sand); background:rgba(239,230,216,0.06);}
+
+  /* stamp signature element */
+  .stamp{
+    width:170px; height:170px; position:relative;
+    animation:spin 22s linear infinite;
+    justify-self:center;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .stamp-center{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Lalezar', sans-serif; font-size:30px; color:var(--mustard);
+  }
+  .stamp circle.ring{fill:none; stroke:var(--mustard); stroke-width:1.5;}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--clay); color:var(--ink);
+    padding:14px 0; overflow:hidden; white-space:nowrap;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:15px;
+    border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  }
+  .marquee-track{display:inline-block; padding-right:100%; animation:scroll 24s linear infinite;}
+  .marquee-track span{margin:0 28px;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-100%);}
+  }
+
+  /* ---------- about ---------- */
+  .about{padding:120px 0; position:relative;}
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
+  .about h2{font-size:46px; color:var(--sand); margin-bottom:22px;}
+  .about p{font-size:17px; line-height:1.9; color:var(--sand-dim); max-width:520px;}
+  .feature-list{margin-top:38px; display:grid; gap:18px;}
+  .feature{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 18px; background:var(--ink-soft); border-right:3px solid var(--teal);
+  }
+  .feature-icon{
+    width:38px; height:38px; flex:none; display:flex; align-items:center; justify-content:center;
+    color:var(--teal);
+  }
+  .feature-text strong{display:block; color:var(--sand); font-size:15px;}
+  .feature-text span{display:block; color:var(--sand-dim); font-size:13px; margin-top:2px;}
+  .about-visual{
+    aspect-ratio:1/1.1; border-radius:var(--radius);
+    background:
+      repeating-linear-gradient(135deg, rgba(239,230,216,0.05) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, var(--ink-soft), var(--ink));
+    border:1px solid rgba(239,230,216,0.1);
+    display:flex; align-items:center; justify-content:center; position:relative;
+    overflow:hidden;
+  }
+  .about-visual .stamp{position:absolute; bottom:24px; left:24px; width:120px; height:120px; animation-duration:30s;}
+
+  /* ---------- products ---------- */
+  .products{padding:110px 0; background:var(--ink-soft);}
+  .products h2{font-size:46px; color:var(--sand); margin-bottom:8px;}
+  .products-sub{color:var(--sand-dim); margin-bottom:50px; font-size:16px;}
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .card{
+    background:var(--ink); border:1px solid rgba(239,230,216,0.08);
+    display:flex; flex-direction:column; position:relative;
+    transition:transform .25s ease, border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px); border-color:var(--clay);}
+  .card-visual{
+    aspect-ratio:1/1; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-visual svg{width:46%; height:46%;}
+  .tag{
+    position:absolute; top:14px; left:-8px;
+    background:var(--mustard); color:var(--ink);
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:14px;
+    padding:6px 14px 6px 18px;
+    transform:rotate(-6deg);
+    box-shadow:2px 3px 0 rgba(0,0,0,0.35);
+  }
+  .tag::after{
+    content:""; position:absolute; right:-7px; top:50%; transform:translateY(-50%);
+    width:0; height:0; border-top:7px solid transparent; border-bottom:7px solid transparent;
+    border-left:7px solid var(--mustard);
+  }
+  .card-body{padding:20px; display:flex; flex-direction:column; gap:12px; flex:1;}
+  .card-body h3{font-size:22px; color:var(--sand); font-weight:400;}
+  .card-cta{
+    margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+    gap:10px; font-size:14px; font-weight:700;
+    color:var(--teal); padding-top:10px; border-top:1px dashed rgba(239,230,216,0.15);
+  }
+  .card-cta:hover{color:var(--mustard);}
+
+  /* ---------- contact ---------- */
+  .contact{padding:120px 0;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact h2{font-size:46px; color:var(--sand); margin-bottom:18px;}
+  .contact p{color:var(--sand-dim); line-height:1.8; margin-bottom:30px; max-width:440px;}
+  .contact-channels{display:grid; gap:14px;}
+  .channel{
+    display:flex; align-items:center; gap:14px;
+    padding:16px 18px; background:var(--ink-soft);
+    border:1px solid rgba(239,230,216,0.08);
+    transition:border-color .2s;
+  }
+  .channel:hover{border-color:var(--teal);}
+  .channel-icon{width:22px; height:22px; flex:none; color:var(--mustard);}
+  .channel strong{display:block; font-size:15px; color:var(--sand);}
+  .channel span{display:block; font-size:13px; color:var(--sand-dim);}
+
+  form{display:grid; gap:14px;}
+  .field label{display:block; font-size:13px; color:var(--sand-dim); margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%; background:var(--ink-soft); border:1px solid rgba(239,230,216,0.15);
+    color:var(--sand); padding:13px 14px; font-family:'Tajawal'; font-size:15px;
+    border-radius:var(--radius);
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--teal); border-color:transparent;}
+  .field textarea{resize:vertical; min-height:100px;}
+  form .btn{justify-self:start;}
+
+  footer{
+    padding:36px 0; text-align:center; color:var(--sand-dim); font-size:13px;
+    border-top:1px solid rgba(239,230,216,0.08);
+  }
+  footer strong{color:var(--mustard);}
+
+  @media (prefers-reduced-motion: reduce){
+    .stamp{animation:none;}
+    .marquee-track{animation:none;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    .nav-links{position:fixed; top:64px; right:0; left:0; bottom:0; background:var(--ink);
+      flex-direction:column; padding:40px 24px; gap:28px; font-size:20px;
+      transform:translateX(100%); transition:transform .3s ease;}
+    .nav-links.open{transform:translateX(0);}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero-inner{grid-template-columns:1fr; text-align:center;}
+    .hero-tag{margin:18px auto 0;}
+    .hero-buttons{justify-content:center;}
+    .stamp{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-visual{order:-1; aspect-ratio:16/9;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .hero{clip-path:polygon(0 0, 100% 0, 100% 96%, 0 100%);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">ZEN<span>QA</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">الرئيسية</a></li>
+      <li><a href="#about" onclick="closeMenu()">من نحن</a></li>
+      <li><a href="#products" onclick="closeMenu()">المنتجات</a></li>
+      <li><a href="#contact" onclick="closeMenu()">تواصل معنا</a></li>
+    </ul>
+    <a href="https://wa.me/213500000000" class="nav-cta" target="_blank" rel="noopener">واتساب</a>
+    <button class="burger" id="burgerBtn" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <h1>زنقة</h1>
+      <p class="hero-tag">ستايل الشارع بروح جزائرية أصيلة — ملابس مصمّمة للحومة، ملبوسة في كل مكان.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">شوف المجموعة</a>
+        <a href="https://wa.me/213500000000" class="btn btn-ghost" target="_blank" rel="noopener">تواصل معنا</a>
+      </div>
+    </div>
+    <svg class="stamp" viewBox="0 0 200 200">
+      <defs>
+        <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"/>
+      </defs>
+      <circle class="ring" cx="100" cy="100" r="92"/>
+      <circle class="ring" cx="100" cy="100" r="64"/>
+      <text font-family="Space Grotesk" font-size="13" font-weight="700" fill="#E3A23C" letter-spacing="3">
+        <textPath href="#circlePath" startOffset="0%">★ ZENQA STREETWEAR ★ MADE IN ALGERIA ★ DZ </textPath>
+      </text>
+    </svg>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>🇩🇿 توصيل لجميع الولايات</span>
+    <span>💵 الدفع عند الاستلام</span>
+    <span>✔ خامة قطن 100%</span>
+    <span>🔁 تبديل مجاني خلال 7 أيام</span>
+    <span>🇩🇿 توصيل لجميع الولايات</span>
+    <span>💵 الدفع عند الاستلام</span>
+    <span>✔ خامة قطن 100%</span>
+    <span>🔁 تبديل مجاني خلال 7 أيام</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="section-label">من نحن</div>
+      <h2>وليدة الحومة، لابسة العالم</h2>
+      <p>زنقة ماشي غير ماركة ملابس... راهي حكاية شارع. بداينا من زنقات الجزائر العاصمة، بحب لكروشي والهوديات اللي تلبسها صح في الصيف ولا الشتا. كل قطعة مصمّمة ومخيطة بعناية، بخامات مختارة، باش تعيش معاك بصحّة وبستايل.</p>
+      <div class="feature-list">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="feature-text"><strong>خامة قطن 100%</strong><span>راحة طول النهار، صيف وشتا</span></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </div>
+          <div class="feature-text"><strong>تصاميم محدودة العدد</strong><span>كل دفعة بكمية صغيرة، ماراهيش مكررة</span></div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div class="feature-text"><strong>توصيل لكل الولايات</strong><span>الدفع عند الاستلام متوفر</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <svg class="stamp" viewBox="0 0 200 200">
+        <circle class="ring" cx="100" cy="100" r="92"/>
+        <circle class="ring" cx="100" cy="100" r="64"/>
+        <text font-family="Space Grotesk" font-size="13" font-weight="700" fill="#E3A23C" letter-spacing="3">
+          <textPath href="#circlePath" startOffset="50%">★ ZENQA STREETWEAR ★ MADE IN ALGERIA ★ DZ </textPath>
+        </text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-label">المجموعة</div>
+    <h2>الدروب الجديد</h2>
+    <p class="products-sub">قطع محدودة... ماتترددش، ولّي توصل تخلص.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#2a261c,#16140F)">
+          <span class="tag num">4500 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M20 10 L12 18 L18 24 L18 56 L46 56 L46 24 L52 18 L44 10 L38 14 Q32 18 26 14 Z"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>هودي زنقة الأسود</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D9%87%D9%88%D8%AF%D9%8A%20%D8%B2%D9%86%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%AF" target="_blank" rel="noopener" aria-label="اطلب هودي زنقة الأسود">←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#27201a,#16140F)">
+          <span class="tag num">2200 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M18 12 L8 18 L14 26 L20 22 L20 54 L44 54 L44 22 L50 26 L56 18 L46 12 L38 16 Q32 19 26 16 Z"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>تيشيرت طبعة الحومة</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%AA%D9%8A%D8%B4%D9%8A%D8%B1%D8%AA%20%D8%B7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AD%D9%88%D9%85%D8%A9" target="_blank" rel="noopener" aria-label="اطلب تيشيرت طبعة الحومة">←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#23241f,#16140F)">
+          <span class="tag num">5800 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M16 10 H48 L50 24 H44 L46 56 H32 L30 30 L28 56 H18 L20 24 H14 Z"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>سروال كارجو ستريت</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%B3%D8%B1%D9%88%D8%A7%D9%84%20%D9%83%D8%A7%D8%B1%D8%AC%D9%88%20%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA" target="_blank" rel="noopener" aria-label="اطلب سروال كارجو ستريت">←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#2a221c,#16140F)">
+          <span class="tag num">7200 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M14 16 L22 10 H42 L50 16 V50 H14 Z M22 10 L24 22 H40 L42 10" /></svg>
+        </div>
+        <div class="card-body">
+          <h3>جاكيت دينيم أصلي</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%AC%D8%A7%D9%83%D9%8A%D8%AA%20%D8%AF%D9%8A%D9%86%D9%8A%D9%85%20%D8%A3%D8%B5%D9%84%D9%8A" target="_blank" rel="noopener" aria-label="اطلب جاكيت دينيم أصلي">←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#211f1a,#16140F)">
+          <span class="tag num">1500 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M10 30 Q32 8 54 30 L54 34 H10 Z M16 34 Q16 44 32 44 Q48 44 48 34"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>قبعة زنقة</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D9%82%D8%A8%D8%B9%D8%A9%20%D8%B2%D9%86%D9%82%D8%A9" target="_blank" rel="noopener" aria-label="اطلب قبعة زنقة">←</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual" style="background:linear-gradient(160deg,#262019,#16140F)">
+          <span class="tag num">2800 دج</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="#EFE6D8" stroke-width="2"><path d="M18 12 H46 L48 24 H42 L40 40 H24 L22 24 H16 Z"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>شورت رياضي</h3>
+          <div class="card-cta">
+            <span>اطلب عبر واتساب</span>
+            <a href="https://wa.me/213500000000?text=%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%B4%D9%88%D8%B1%D8%AA%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A" target="_blank" rel="noopener" aria-label="اطلب شورت رياضي">←</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-label">تواصل معنا</div>
+      <h2>عندك سؤال؟ هزّ التليفون</h2>
+      <p>كاين عندنا فريق يرد عليك بسرعة على واتساب وانستغرام. الطلبية توصلك لباب الدار في جميع الولايات.</p>
+      <div class="contact-channels">
+        <a href="https://wa.me/213500000000" class="channel" target="_blank" rel="noopener">
+          <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.65-4.95A8 8 0 1112 20a7.95 7.95 0 01-4.95-1.65L3 21z"/></svg>
+          <div><strong>واتساب</strong><span>+213 500 00 00 00</span></div>
+        </a>
+        <a href="#" class="channel">
+          <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          <div><strong>انستغرام</strong><span>@zenqa.dz</span></div>
+        </a>
+        <a href="#" class="channel">
+          <svg class="channel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong>الموقع</strong><span>الجزائر العاصمة، الجزائر</span></div>
+        </a>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); alert('شكرا! هذا نموذج تجريبي للعرض، الرسائل الحقيقية تتوصل عبر واتساب.');">
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input id="name" type="text" placeholder="اسمك الكامل" required>
+      </div>
+      <div class="field">
+        <label for="phone">رقم الهاتف</label>
+        <input id="phone" type="tel" placeholder="0555 00 00 00" required>
+      </div>
+      <div class="field">
+        <label for="msg">الرسالة</label>
+        <textarea id="msg" placeholder="عبّر عن طلبك..."></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">إرسال</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 <strong>ZENQA</strong> — تصميم وتطوير اسم نشاطك هنا
+</footer>
+
+<script>
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  function closeMenu(){ navLinks.classList.remove('open'); }
+</script>
+
+</body>
+</html>
